@@ -1,45 +1,45 @@
- body {
-     font-family: Arial, sans-serif;
-     background: #f6f7fb;
-     margin: 0;
-     padding: 20px;
- }
+body {
+    font-family: Arial, sans-serif;
+    background: #f6f7fb;
+    margin: 0;
+}
 
- h1 {
-     color: #0790da;
- }
+/* grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+}
 
- .grid {
-     display: grid;
-     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-     gap: 10px;
- }
+/* cards */
+.card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(10, 22, 184, 0.08);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 240px;
+}
 
- .card {
-     background: #fff;
-     border: 3px #0369a1;
-     border-radius: 10px;
-     box-shadow: 0 4px 12px rgba(10, 22, 184, 0.08);
-     padding: 12px;
-     display: flex;
-     flex-direction: column;
-     min-height: 80px;
-     max-height: 220px;
- }
+.card h3 {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+    color: #0369a1;
+}
 
- .card h2 {
-     margin: 0;
-     font-size: 18px;
-     color: #0369a1;
- }
+.desc {
+    font-size: 14px;
+    color: #555;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
 
- .card p {
-     font-size: 14px;
-     color: #555;
- }
-
- .card .price {
-     font-weight: bold;
-     margin-top: 15px;
-     color: #76e77c;
- }
+.price {
+    color: #16a34a;
+    font-weight: 700;
+    margin-top: 8px;
+}

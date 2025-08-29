@@ -1,23 +1,21 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <link rel="stylesheet" href="{{ asset('css/block.css') }}">
-  <title>Pacotes VoyComigo</title>
+@extends('layouts.app')
 
-</head>
-<body>
-  <h1>🌎 Pacotes disponíveis</h1>
+@section('title', 'Pacotes VoyComigo')
+
+@section('content')
+  <h2>Pacotes disponíveis</h2>
+
   <div class="grid">
-    @foreach($packages as $package)
+    @forelse($packages as $package)
       <div class="card">
-        <h2>{{ $package->title }}</h2>
+        <h3>{{ $package->title }}</h3>
         <p><strong>Destino:</strong> {{ $package->destination }}</p>
-        <p>{{ $package->description }}</p>
+        <p class="desc">{{ $package->description }}</p>
         <p><strong>Duração:</strong> {{ $package->days }} dias</p>
         <p class="price">R$ {{ number_format($package->price, 2, ',', '.') }}</p>
       </div>
-    @endforeach
+    @empty
+      <p>Nenhum pacote disponível.</p>
+    @endforelse
   </div>
-</body>
-</html>
+@endsection
