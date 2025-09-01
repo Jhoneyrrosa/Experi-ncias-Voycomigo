@@ -1,63 +1,49 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <title>Novo Pacote — VoyComigo</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>
-    body{font-family:system-ui,Arial,sans-serif;background:#f6f7fb;margin:0;padding:20px}
-    .wrap{max-width:720px;margin:0 auto;background:#fff;border-radius:12px;padding:20px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
-    label{display:block;margin:12px 0 6px}
-    input,textarea{width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:8px}
-    button{margin-top:14px;padding:10px 14px;border:0;background:#0ea5e9;color:#fff;border-radius:10px;cursor:pointer}
-    .err{color:#b91c1c;font-size:14px;margin-top:4px}
-    .row{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-    a{display:inline-block;margin-bottom:14px}
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <a href="/pacotes">← Voltar</a>
-    <h1>Novo pacote</h1>
+@extends('layouts.app')
 
-    @if ($errors->any())
-      <div class="err">Corrija os campos em vermelho.</div>
-    @endif
+@section('title', 'Novo Pacote')
 
-    <form method="POST" action="{{ route('packages.store') }}">
-      @csrf
+@section('content')
+  <a href="{{ route('packages.index') }}">← Voltar</a>
+  <h2>Novo Pacote</h2>
 
-      <label>Título</label>
-      <input name="title" value="{{ old('title') }}" required>
-      @error('title') <div class="err">{{ $message }}</div> @enderror
+  @if ($errors->any())
+    <div style="background:#fee2e2;color:#b91c1c;padding:10px;border-radius:6px;margin-bottom:12px;">
+      Corrija os campos em vermelho.
+    </div>
+  @endif
 
-      <label>Destino</label>
-      <input name="destination" value="{{ old('destination') }}" required>
-      @error('destination') <div class="err">{{ $message }}</div> @enderror
+  <form method="POST" action="{{ route('packages.store') }}">
+    @csrf
 
-      <label>Descrição</label>
-      <textarea name="description" rows="4">{{ old('description') }}</textarea>
-      @error('description') <div class="err">{{ $message }}</div> @enderror
+    <label for="title">Título</label>
+    <input id="title" name="title" value="{{ old('title') }}" required>
+    @error('title') <div class="err">{{ $message }}</div> @enderror
 
-      <div class="row">
-        <div>
-          <label>Preço (ex: 1999.90)</label>
-          <input name="price" type="number" step="0.01" value="{{ old('price') }}" required>
-          @error('price') <div class="err">{{ $message }}</div> @enderror
-        </div>
-        <div>
-          <label>Dias (ex: 5)</label>
-          <input name="days" type="number" step="1" value="{{ old('days') }}" required>
-          @error('days') <div class="err">{{ $message }}</div> @enderror
-        </div>
+    <label for="destination">Destino</label>
+    <input id="destination" name="destination" value="{{ old('destination') }}" required>
+    @error('destination') <div class="err">{{ $message }}</div> @enderror
+
+    <label for="description">Descrição</label>
+    <textarea id="description" name="description" rows="4">{{ old('description') }}</textarea>
+    @error('description') <div class="err">{{ $message }}</div> @enderror
+
+    <div class="row">
+      <div>
+        <label for="price">Preço (ex: 1999.90)</label>
+        <input id="price" name="price" type="number" step="0.01" value="{{ old('price') }}" required>
+        @error('price') <div class="err">{{ $message }}</div> @enderror
       </div>
+      <div>
+        <label for="days">Dias (ex: 5)</label>
+        <input id="days" name="days" type="number" step="1" value="{{ old('days') }}" required>
+        @error('days') <div class="err">{{ $message }}</div> @enderror
+      </div>
+    </div>
 
-      <label>URL da imagem (opcional)</label>
-      <input name="image_url" value="{{ old('image_url') }}">
-      @error('image_url') <div class="err">{{ $message }}</div> @enderror
+    <label for="image_url">URL da imagem (opcional)</label>
+    <input id="image_url" name="image_url" value="{{ old('image_url') }}">
+    @error('image_url') <div class="err">{{ $message }}</div> @enderror
 
-      <button type="submit">Salvar</button>
-    </form>
-  </div>
-</body>
-</html>
+    <button type="submit">💾 Salvar</button>
+  </form>
+@endsection

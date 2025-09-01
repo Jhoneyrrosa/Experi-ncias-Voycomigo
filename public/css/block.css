@@ -2,6 +2,7 @@ body {
     font-family: Arial, sans-serif;
     background: #f6f7fb;
     margin: 0;
+    padding: 20px;
 }
 
 /* grid */
@@ -42,4 +43,49 @@ body {
     color: #16a34a;
     font-weight: 700;
     margin-top: 8px;
+}
+
+/* Formulários */
+label {
+    display: block;
+    margin: 12px 0 6px
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+button {
+    margin: 20px 0 30px;
+    padding: 10px 14px;
+    border: 0;
+    background: #0ea5e9;
+    color: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0c6592;
+}
+
+.err {
+    color: #b91c1c;
+    font-size: 14px;
+    margin-top: 4px
+}
+
+.row {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 1fr 1fr;
+}
+
+small {
+    background: #e5f7eb;
+    margin: 0 auto;
 }

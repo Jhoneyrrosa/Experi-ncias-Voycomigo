@@ -34,7 +34,37 @@ class PackageController extends Controller
 
         Package::create($data);
 
-        // redireciona para a LISTA (GET /pacotes)
         return redirect()->route('packages.index')->with('ok', 'Pacote criado com sucesso!');
+    }
+
+    // Formulário de edição (GET /pacotes/{package}/editar)
+    public function edit(Package $package)
+    {
+        return view('packages.edit', compact('package'));
+    }
+
+    // Atualizar no banco (PUT /pacotes/{package})
+    public function update(Request $request, Package $package)
+    {
+        $data = $request->validate([
+            'title'       => 'required|string|max:150',
+            'destination' => 'required|string|max:150',
+            'description' => 'nullable|string',
+            'price'       => 'required|numeric|min:0',
+            'days'        => 'required|integer|min:1',
+            'image_url'   => 'nullable|url',
+        ]);
+
+        $package->update($data);
+
+        return redirect()->route('packages.index')->with('ok', 'Pacote atualizado com sucesso!');
+    }
+
+    // Excluir (DELETE /pacotes/{package})
+    public function destroy(Package $package)
+    {
+        $package->delete();
+
+        return redirect()->route('packages.index')->with('ok', 'Pacote excluído com sucesso!');
     }
 }
